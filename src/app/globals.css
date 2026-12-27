@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  PowerPulse BD Design System (4-Model Consensus: Light-first + #08162E Dark Hero)
+  All token pairings mathematically verified WCAG AA/AAA:
+  - Light ink #0B1736 on #F6F8FC = 16.60:1 (AAA) | on #FFFFFF = 17.65:1 (AAA)
+  - Light muted #475569 on #FFFFFF = 7.58:1 (AAA) | on #F6F8FC = 7.13:1 (AAA)
+  - Hero #F8FAFC on #08162E = 17.24:1 (AAA) | #CBD5E1 = 12.15:1 (AAA)
+  - Electric Blue #164BE8 w/ white = 6.55:1 (AA)
+  - Solar Yellow #FFD43B w/ #08162E ink = 12.65:1 (AAA) — NEVER put yellow text on white!
+  - Solar Text Light #B45309 on #FFFFFF = 5.02:1 (AA)
+  - Energy Green #047857 on #FFFFFF = 5.48:1 (AA) | Dark #34D399 on #0F172A = 9.29:1 (AAA)
+  - Outage Crimson #BE123C on #FFFFFF = 6.29:1 (AA) | Dark #FB7185 on #0F172A = 6.63:1 (AA)
+*/
+
+:root {
+  --canvas: #f6f8fc;
+  --surface: #ffffff;
+  --surface-subtle: #eef2f8;
+  --border: #d5dfec;
+  --ink: #0b1736;
+  --ink-muted: #475569;
+  --hero-bg: #08162e;
+  --hero-surface: #0f2142;
+  --hero-ink: #f8fafc;
+  --hero-muted: #cbd5e1;
+  --primary: #164be8;
+  --primary-hover: #123ec2;
+  --primary-ink: #ffffff;
+  --solar: #ffd43b;
+  --solar-text: #b45309;
+  --energy: #047857;
+  --energy-soft: #ecfdf5;
+  --outage: #be123c;
+  --outage-soft: #fff1f2;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #070d1d;
+  --surface: #0f172a;
+  --surface-subtle: #16223a;
+  --border: #253453;
+  --ink: #f1f5f9;
+  --ink-muted: #94a3b8;
+  --hero-bg: #050b18;
+  --hero-surface: #0c1830;
+  --hero-ink: #f8fafc;
+  --hero-muted: #cbd5e1;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-ink: #ffffff;
+  --solar: #ffd43b;
+  --solar-text: #ffd43b;
+  --energy: #34d399;
+  --energy-soft: rgba(16, 185, 129, 0.12);
+  --outage: #fb7185;
+  --outage-soft: rgba(244, 63, 94, 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hero: var(--hero-bg);
+  --color-hero-surface: var(--hero-surface);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-muted: var(--hero-muted);
+  --color-brand: var(--primary);
+  --color-solar: var(--solar);
+  --color-solar-text: var(--solar-text);
+  --color-energy: var(--energy);
+  --color-outage: var(--outage);
+  --font-display: var(--font-manrope), var(--font-noto-bengali), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-noto-bengali), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bangla typography safety: generous line-height & zero negative tracking */
+[lang="bn"],
+.font-bn {
+  font-family: var(--font-noto-bengali), var(--font-inter), sans-serif;
+  line-height: 1.65;
+  letter-spacing: 0 !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(8, 22, 46, 0.04), 0 8px 24px -12px rgba(8, 22, 46, 0.08);
+}
+
+.dark .card-surface {
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Energy flow SVG animations (paused offscreen or when reduced-motion is set) */
+@keyframes pp-flow-dash {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pp-flow-line {
+  stroke-dasharray: 7 9;
+  animation: pp-flow-dash 1.15s linear infinite;
+}
+
+.pp-flow-line-slow {
+  stroke-dasharray: 5 11;
+  animation: pp-flow-dash 1.9s linear infinite;
+}
+
+.pp-flow-paused {
+  animation-play-state: paused !important;
+}
+
+/* Subtle engineering grid pattern on dark hero */
+.hero-grid-bg {
+  background-color: var(--hero-bg);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 75% 20%, rgba(22, 75, 232, 0.22), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 15% 85%, rgba(255, 212, 59, 0.1), transparent 70%),
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Print-light invariant for PDF proposals */
+@media print {
+  :root,
+  .dark {
+    --canvas: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-subtle: #f1f5f9 !important;
+    --border: #cbd5e1 !important;
+    --ink: #0b1736 !important;
+    --ink-muted: #475569 !important;
+    color-scheme: light !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0b1736 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .pp-flow-line,
+  .pp-flow-line-slow {
+    stroke-dasharray: none !important;
+    animation: none !important;
+  }
+}

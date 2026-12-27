@@ -1,233 +1,67 @@
-# PowerPulse BD ⚡
+# PowerPulse BD v2.0 ⚡
 
-Community-driven load shedding and solar intelligence platform for Bangladesh.
+**Bangladesh electricity planning, IPS survival, 100% net-metering solar ROI, and B2B Solar EPC proposal SaaS.**
 
-PowerPulse BD is a full-stack web application designed to address real-world electricity and energy challenges in Bangladesh. The platform allows users to report local power outages, monitor community-driven load shedding activity, and estimate solar/IPS backup efficiency for essential home appliances.
-
-Built as a Desktop & Web Programming Lab project, the system combines frontend engineering, backend APIs, authentication, OOP principles, and deployment architecture into a practical Bangladesh-focused solution.
+PowerPulse BD combines free, login-free household energy tools with a multi-tenant B2B proposal workflow built for Bangladeshi solar EPC firms and IPS dealers. The Stage-1 academic vanilla HTML/CSS/JS prototype is preserved under `legacy/` (git tag: `v1-legacy`).
 
 ---
 
-# Live Demo
+## Key Features (MVP)
 
-## Frontend (Vercel)
-
-https://power-pulse-bd.vercel.app
-
-## Backend API (Render)
-
-https://power-pulse-bd.onrender.com
-
----
-
-# 🇧🇩 Real-World Problem
-
-Bangladesh continues to experience:
-
-* unpredictable load shedding
-* regional power instability
-* lack of real-time outage visibility
-* increasing dependence on IPS and solar backup systems
-
-PowerPulse BD aims to provide:
-
-* community outage intelligence
-* local outage reporting
-* energy awareness
-* basic solar backup planning tools
+- **Signature Interactive Energy Flow Simulator (`/`):** Midnight-navy (`#08162E`) animated SVG topology connecting Grid, Rooftop Solar, 12V 120Ah Battery/IPS, and Appliances. Toggle **Simulate Grid Cut** and shed loads live using the verified `sol_1` hardware profile (`303 W → 2h 31m`, uncheck Laptop `65 W` → `238 W → 3h 12m`).
+- **BERC LT-A Bill Simulator (`/bill-calculator`):** Late-2026 versioned tariff slabs (`৳4.63` lifeline `0–50 kWh`, `৳5.26`–`৳17.35`), `৳42/kW` demand charge, `0.5%` prepaid rebate, `5%` postpaid late surcharge, slab-cliff warning, and Recharts charge-per-slab visualization.
+- **IPS Survival & Load-Shedding Optimizer (`/ips-planner`):** Lead-Acid (`50%` DoD), Tubular (`70%`), and LiFePO4 (`85%`) presets; AC (`81 W` effective) vs BLDC (`28 W`) fan comparison; exact disconnect suggestions to meet target backup hours.
+- **100% Net-Metering Solar ROI Planner (`/solar-roi`):** All **64 Bangladesh districts** across 8 divisions with seasonal irradiance (`dry`, `monsoon`, `winter`), updated 100% sanctioned-load cap, single-phase eligibility, and 10-year cumulative cashflow bands.
+- **B2B Solar EPC Proposal Studio (`/proposals/new`):** Equipment BOM editor, margin/discount/VAT math, always-light print-ready bilingual PDF export (`EN` / `BN`), and 1-tap WhatsApp summary share.
+- **Community Outage Feed (`/outages`):** Rate-limited, PII-stripped anonymous reporting across all 64 districts (rejects future dates, excludes dismissed/resolved/expired rows from active stats). Full 64-district GeoJSON radar launches in Phase 2 once utility feeds are integrated.
 
 ---
 
-# Core Features
+## Architecture
 
-## Community Load Shedding Reports
-
-Users can:
-
-* report outages
-* track affected districts
-* monitor outage duration
-* view severity levels
-* browse community updates
+- **Framework:** Next.js 15 App Router, React 19, strict TypeScript (`noUncheckedIndexedAccess`), Tailwind CSS v4
+- **Domain Engine (`src/domain/`):** Zero-dependency, framework-agnostic TypeScript + Zod math (`tariffs`, `solar`, `districts`, `outages`, `proposals`) verified by **40 Vitest tests**
+- **Database (`src/server/db/`):** Neon Serverless PostgreSQL + Drizzle ORM multi-tenant schema (`organizations`, `memberships`, `tariff_schedules`, `districts`, `equipment_catalog`, `customers`, `proposals`, `outage_reports`, `outage_votes`, `audit_logs`)
+- **Security:** Strict security headers (`next.config.ts`), bounded sliding-window rate limiter with optional Upstash Redis (`src/server/security/rate-limit.ts`), zero hardcoded secrets, zero `localStorage` auth tokens, print-light PDF invariant, and `prefers-reduced-motion` support
+- **Design System:** Light-first (`#F6F8FC` / `#FFFFFF`) with `#08162E` hero band + Dark toggle; `Manrope` / `Inter` / `JetBrains Mono` / `Noto Sans Bengali` via `next/font/google`; all 21 color pairs verified WCAG AA/AAA (`5.02:1`–`17.68:1`)
 
 ---
 
-## Live Dashboard Analytics
+## API Endpoints (`/api/v1`)
 
-Dashboard includes:
-
-* total outage reports
-* active outage areas
-* recent reports
-* verified reports
-* top affected districts
-
----
-
-## Solar Backup Estimator
-
-Built using Object-Oriented Programming concepts.
-
-Users can:
-
-* select appliances
-* calculate estimated backup duration
-* estimate IPS/solar runtime
-* save personal energy estimates
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/v1/health` | Service status, version, active tariff version |
+| `GET` | `/api/v1/tariffs` | Active versioned BERC LT-A tariff schedule |
+| `POST` | `/api/v1/calculate/bill` | Zod-validated LT-A bill & slab-cliff calculation |
+| `POST` | `/api/v1/calculate/solar` | Zod-validated IPS backup & 100% net-metering ROI |
+| `GET` | `/api/v1/outages` | Active anonymized outage summary (Postgres or demo fallback) |
+| `POST` | `/api/v1/outages` | Rate-limited, Zod-validated outage submission |
 
 ---
 
-## Authentication System
+## Local Development
 
-* user registration
-* login/logout
-* JWT-style signed authentication
-* password hashing using PBKDF2
+```bash
+# Node 22 recommended
+cp .env.example .env.local   # Optional: app works cleanly in demo mode without DATABASE_URL
+npm install
+npm run dev
+```
 
----
+### Verification Commands
 
-## Admin Moderation
-
-Admins can:
-
-* verify reports
-* update outage status
-* moderate community submissions
-
----
-
-# OOP Concepts Used
-
-The solar estimation module demonstrates practical OOP implementation using:
-
-| OOP Concept   | Implementation                       |
-| ------------- | ------------------------------------ |
-| Encapsulation | Appliance and Battery classes        |
-| Inheritance   | Specialized appliance subclasses     |
-| Abstraction   | Power calculation system             |
-| Polymorphism  | Different appliance behavior         |
-| Composition   | PowerCalculator combining components |
-
-## Main OOP Classes
-
-* Battery
-* Appliance
-* Fan
-* Light
-* Router
-* Laptop
-* PhoneCharger
-* PowerCalculator
+```bash
+npm run typecheck
+npm test
+npm run build
+```
 
 ---
 
-# Project Architecture
+## Roadmap (Phase 2)
 
-User
-↓
-Frontend (Vercel)
-↓ API Requests
-Backend API (Render)
-↓
-JSON Database Storage
-
----
-
-# Technology Stack
-
-| Layer             | Technology              |
-| ----------------- | ----------------------- |
-| Frontend          | HTML5, CSS3, JavaScript |
-| Backend           | Node.js                 |
-| Authentication    | JWT-style tokens        |
-| Password Security | PBKDF2 hashing          |
-| Database          | JSON-based persistence  |
-| Deployment        | Vercel + Render         |
-| Version Control   | Git + GitHub            |
-
----
-
-# Project Structure
-
-PowerPulseBD/
-├── frontend/
-├── backend/
-├── backend/src/routes/
-├── backend/src/services/
-├── backend/src/middleware/
-├── backend/src/utils/
-├── backend/tests/
-└── README.md
-
----
-
-# Run Locally
-
-Start backend server:
-
-node backend/src/server.js
-
-Then open:
-
-http://localhost:4200
-
-Database file:
-
-backend/data/powerpulse.db.json
-
----
-
-# Tests
-
-Run solar system tests:
-
-node backend/tests/solar.test.js
-
-Run API tests:
-
-node backend/tests/api-smoke.test.js
-
----
-
-# REST API Endpoints
-
-| Endpoint     | Purpose             |
-| ------------ | ------------------- |
-| /api/auth    | Authentication      |
-| /api/outages | Outage management   |
-| /api/solar   | Solar calculations  |
-| /api/metrics | Dashboard analytics |
-
----
-
-# Course Concept Mapping
-
-| Course Topic         | Implementation           |
-| -------------------- | ------------------------ |
-| HTML/CSS             | Frontend UI              |
-| JavaScript DOM       | Interactive frontend     |
-| REST APIs            | Backend routing          |
-| Authentication       | JWT system               |
-| Database Integration | JSON persistence         |
-| OOP                  | Solar estimation module  |
-| Deployment           | Render + Vercel          |
-| Git/GitHub           | Version control workflow |
-
----
-
-# Future Improvements
-
-* PostgreSQL migration
-* React + Vite frontend
-* Real-time outage updates
-* Interactive Bangladesh map
-* SMS/email alerts
-* Bangla localization
-* Official utility integration
-* Mobile-first redesign
-
----
-
-# Developer
-
-Developed as a full-stack academic and portfolio project focused on solving real-world Bangladesh energy challenges through practical software engineering.
+- Better Auth session login + multi-tenant org workspace (`/dashboard`, `/customers`, `/catalog`)
+- True 64-district GeoJSON outage radar (`d3-geo` / MapLibre GL) paired with DPDC/DESCO/NESCO/BPDB notice ingestion
+- SREDA System ID (SID) application packet export
+- bKash / Nagad / SSLCommerz deposit links inside proposals

@@ -1,8 +1,26 @@
+# Dependencies
 node_modules/
+.pnp/
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+
+# Env & local databases
 .env
+.env*.local
 backend/data/*.json
-backend/data/*.tmp
-*.log
-dist/
+legacy/backend/data/*.json
+*.db.json
+*.tmp
+
+# Misc
 .DS_Store
-Thumbs.db
+*.log
+*.tsbuildinfo
+.dist/
+playwright-report/
+test-results/
