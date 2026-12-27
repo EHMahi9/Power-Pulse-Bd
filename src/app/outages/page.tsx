@@ -7,6 +7,7 @@ import { useEffect, useRef, type FormEvent } from "react";
 import { z } from "zod";
 import { OutageReportInputSchema } from "@/domain/outages/rules";
 import { BD_DISTRICTS } from "@/domain/districts/bd-64";
+import { BangladeshRadarMap } from "@/components/outages/BangladeshRadarMap";
 const districts = [...BD_DISTRICTS].sort(
   (a, b) =>
     a.division.localeCompare(b.division) || a.nameEn.localeCompare(b.nameEn),
@@ -46,6 +47,7 @@ export default function Page() {
 
   const [data, setData] = useState<z.infer<typeof feed>>();
   const [started, setStarted] = useState("");
+  const [selectedDistrict, setSelectedDistrict] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("Loading reports…");
@@ -150,7 +152,13 @@ export default function Page() {
             <form onSubmit={submit} className="space-y-4">
               <div>
                 <label htmlFor="district">District</label>
-                <select required id="district" name="district" defaultValue="">
+                <select
+                  required
+                  id="district"
+                  name="district"
+                  value={selectedDistrict}
+                  onChange={(e) => setSelectedDistrict(e.target.value)}
+                >
                   <option disabled value="">
                     Choose district
                   </option>
@@ -219,7 +227,14 @@ export default function Page() {
               <p role="status">{message}</p>
             </form>
           </section>
-          <section className="card-surface min-w-0 space-y-5 p-5 md:p-7 tabular-nums">
+          <div className="min-w-0 space-y-6">
+            <BangladeshRadarMap
+              activeByDistrict={Object.fromEntries(
+                (data?.topDistricts ?? []).map((t) => [t.district, t.count])
+              )}
+              onSelectDistrict={(code) => setSelectedDistrict(code)}
+            />
+            <section className="card-surface min-w-0 space-y-5 p-5 md:p-7 tabular-nums">
             <div className="flex items-center justify-between">
               <h2>Top districts</h2>
               <button
@@ -249,10 +264,6 @@ export default function Page() {
                 </div>
               </div>
             ))}
-            <p className="rounded-xl bg-[var(--surface-subtle)] p-4 text-sm">
-              The interactive 64-district GeoJSON radar launches in Phase 2 once
-              utility feeds are integrated.
-            </p>
             <h2>Recent reports</h2>
             {data?.recentPublic.map((r, i) => (
               <article key={i} className="border-t border-[var(--border)] pt-4">
@@ -275,7 +286,8 @@ export default function Page() {
                 </p>
               </article>
             ))}
-          </section>
+            </section>
+          </div>
         </div>
       </div>
     </PageShell>

@@ -17,7 +17,8 @@ export function SiteHeader() {
     { href: "/solar-roi", label: t.nav.solarRoi },
     { href: "/outages", label: t.nav.outages },
     { href: "/proposals/new", label: t.nav.proposals },
-    { href: "/#pricing", label: t.nav.pricing }
+    { href: "/sreda-checklist", label: locale === "bn" ? "SREDA" : "SREDA" },
+    { href: "/dashboard", label: locale === "bn" ? "ড্যাশবোর্ড" : "Workspace" }
   ];
 
   return (

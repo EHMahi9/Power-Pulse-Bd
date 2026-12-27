@@ -59,9 +59,16 @@ npm run build
 
 ---
 
-## Roadmap (Phase 2)
+## Roadmap / Phase 2 (Shipped)
 
-- Better Auth session login + multi-tenant org workspace (`/dashboard`, `/customers`, `/catalog`)
-- True 64-district GeoJSON outage radar (`d3-geo` / MapLibre GL) paired with DPDC/DESCO/NESCO/BPDB notice ingestion
-- SREDA System ID (SID) application packet export
+- **Secure Session Auth (`/login`, `/register`):** Async `crypto.scrypt` + SHA-256 hashed `pp_session` `HttpOnly` cookies (zero `localStorage` tokens, fail-closed `503` without `DATABASE_URL`)
+- **Multi-Tenant B2B EPC Workspace (`/dashboard`, `/customers`, `/catalog`, `/q/[slug]`):** Organization-isolated customers, SKU pricebook, server-computed proposal totals, and unguessable client-safe public share links (cost/margin strictly stripped)
+- **64-District Coordinate Outage Radar (`/outages`):** Equirectangular lat/lng projection of all 64 real districts (Rangpur NW, Sylhet NE — fixing the legacy `bd-grid-map.svg` swap)
+- **SREDA SID & 100% Net-Metering Readiness Checklist (`/sreda-checklist`):** Interactive bilingual compliance tracker with printable packet
+- **Idempotent DB Seed (`src/server/db/seed.ts`):** Seeds versioned `LT-A-2026-late`, all 64 districts, and 8 default platform SKUs with zero hardcoded user credentials
+
+### Upcoming (Phase 3)
+
+- Live Neon PostgreSQL provisioning (`DATABASE_URL` + `npm run db:push`)
 - bKash / Nagad / SSLCommerz deposit links inside proposals
+- Official DPDC / DESCO / NESCO / BPDB notice ingestion + consensus outage voting
