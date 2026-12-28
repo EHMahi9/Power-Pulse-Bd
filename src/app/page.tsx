@@ -11,7 +11,10 @@ import {
   Check,
   ArrowRight,
   ShieldCheck,
-  Zap
+  Zap,
+  TrendingUp,
+  Activity,
+  Globe2
 } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { EnergyFlowSimulator } from "@/components/hero/EnergyFlowSimulator";
@@ -27,7 +30,8 @@ export default function HomePage() {
       badge: locale === "bn" ? "ফ্রি · লগইন ছাড়া" : "Free · No Login",
       title: t.bill.title,
       desc: t.bill.subtitle,
-      accent: "bg-[#164BE8]/10 text-[#164BE8] dark:bg-[#3B82F6]/15 dark:text-[#60A5FA]"
+      accent: "bg-[#164BE8]/15 text-[#164BE8] dark:bg-[#3B82F6]/20 dark:text-[#60A5FA]",
+      glowColor: "group-hover:border-[#164BE8]/50 group-hover:shadow-[0_12px_30px_-10px_rgba(22,75,232,0.18)]"
     },
     {
       href: "/ips-planner",
@@ -35,7 +39,8 @@ export default function HomePage() {
       badge: locale === "bn" ? "৩–৫ ঘণ্টা লক্ষ্য" : "Load-Shedding Optimizer",
       title: t.ips.title,
       desc: t.ips.subtitle,
-      accent: "bg-[#047857]/10 text-[#047857] dark:bg-[#34D399]/15 dark:text-[#34D399]"
+      accent: "bg-[#047857]/15 text-[#047857] dark:bg-[#34D399]/20 dark:text-[#34D399]",
+      glowColor: "group-hover:border-[#047857]/50 group-hover:shadow-[0_12px_30px_-10px_rgba(4,120,87,0.18)]"
     },
     {
       href: "/solar-roi",
@@ -43,7 +48,8 @@ export default function HomePage() {
       badge: locale === "bn" ? "১০০% নেট মিটারিং" : "100% Cap · 64 Districts",
       title: t.solar.title,
       desc: t.solar.subtitle,
-      accent: "bg-[#FFD43B]/25 text-[#08162E] dark:bg-[#FFD43B]/15 dark:text-[#FFD43B]"
+      accent: "bg-[#FFD43B]/30 text-[#B45309] dark:bg-[#FFD43B]/20 dark:text-[#FFD43B]",
+      glowColor: "group-hover:border-[#FFD43B]/60 group-hover:shadow-[0_12px_30px_-10px_rgba(255,212,59,0.22)]"
     },
     {
       href: "/outages",
@@ -51,7 +57,8 @@ export default function HomePage() {
       badge: locale === "bn" ? "কমিউনিটি রিপোর্ট" : "Community Feed",
       title: t.outages.title,
       desc: t.outages.subtitle,
-      accent: "bg-[#BE123C]/10 text-[#BE123C] dark:bg-[#FB7185]/15 dark:text-[#FB7185]"
+      accent: "bg-[#BE123C]/15 text-[#BE123C] dark:bg-[#FB7185]/20 dark:text-[#FB7185]",
+      glowColor: "group-hover:border-[#BE123C]/50 group-hover:shadow-[0_12px_30px_-10px_rgba(190,18,60,0.18)]"
     }
   ];
 
@@ -148,58 +155,88 @@ export default function HomePage() {
 
   return (
     <PageShell>
+      {/* Live Energy Pulse Ticker Bar */}
+      <div className="border-b border-[var(--border)] bg-[var(--surface-subtle)] py-2.5 text-xs">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap text-[var(--ink-muted)]">
+            <span className="inline-flex h-2 w-2 shrink-0 animate-ping rounded-full bg-[var(--energy)]" />
+            <span className="font-semibold text-[var(--ink)]">
+              {locale === "bn" ? "বিদ্যুৎ প্রবাহ লাইভ:" : "Energy Pulse Live:"}
+            </span>
+            <span>
+              {locale === "bn"
+                ? "৬৪ জেলায় ১০০% নেট-মিটারিং এবং BERC LT-A স্ল্যাব আপডেট সক্রিয়"
+                : "100% Net-Metering cap & BERC LT-A versioned tariff rules active across 64 districts"}
+            </span>
+          </div>
+          <div className="hidden shrink-0 items-center gap-4 font-mono font-medium md:flex text-[var(--ink)]">
+            <span className="inline-flex items-center gap-1">
+              <Activity className="h-3.5 w-3.5 text-[var(--primary)]" />
+              <span>99.9% Math Accuracy</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Globe2 className="h-3.5 w-3.5 text-[var(--energy)]" />
+              <span>Bangladesh Power Grid</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
       <EnergyFlowSimulator />
 
       {/* Core Free Tools Section */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_50%_40%_at_50%_10%,var(--surface-subtle),transparent)] pointer-events-none" />
+
+        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">
-              {locale === "bn" ? "ঘরের জন্য ফ্রি টুলকিট" : "Free Household Toolkit"}
-            </p>
-            <h2 className="mt-1.5 font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[var(--primary)] mb-3">
+              <Zap className="h-3.5 w-3.5" />
+              <span>{locale === "bn" ? "ঘরের জন্য ফ্রি টুলকিট" : "Free Household Toolkit"}</span>
+            </div>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl lg:text-5xl">
               {locale === "bn"
                 ? "বাংলাদেশের বিদ্যুৎ হিসাব, সোলার ও আইপিএস — এক প্ল্যাটফর্মে"
                 : "Bangladesh energy math that actually matches your bill"}
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[var(--ink-muted)]">
+          <p className="max-w-md text-base text-[var(--ink-muted)]">
             {locale === "bn"
               ? "কোনো লগইন ছাড়াই ব্যবহার করুন। BERC LT-A স্ল্যাব, প্রিপেইড রিবেট এবং ১০০% নেট মিটারিং নিয়ম অনুযায়ী তৈরি।"
               : "No account required. Versioned BERC LT-A tariffs, inductive fan loads, seasonal PSH, and 100% net-metering rules."}
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {tools.map((tool) => {
             const Icon = tool.icon;
             return (
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="card-surface group flex flex-col justify-between gap-5 p-6 transition-all hover:-translate-y-0.5 hover:border-[var(--primary)]/50"
+                className={`card-surface group flex flex-col justify-between gap-6 p-6 transition-all duration-300 hover:-translate-y-1.5 ${tool.glowColor}`}
               >
-                <div className="space-y-4">
+                <div className="space-y-5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${tool.accent}`}>
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 ${tool.accent}`}>
+                      <Icon className="h-6 w-6" aria-hidden="true" />
                     </span>
                     <span className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-semibold text-[var(--ink-muted)]">
                       {tool.badge}
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--ink)] group-hover:text-[var(--primary)]">
+                    <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--ink)] group-hover:text-[var(--primary)] transition-colors">
                       {tool.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
                       {tool.desc}
                     </p>
                   </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)]">
-                  <span>{locale === "bn" ? "খুলুন" : "Open tool"}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <div className="inline-flex items-center gap-2 text-sm font-bold text-[var(--primary)] pt-3 border-t border-[var(--border)]">
+                  <span>{locale === "bn" ? "টুলটি খুলুন" : "Open tool"}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true" />
                 </div>
               </Link>
             );
@@ -208,22 +245,24 @@ export default function HomePage() {
       </section>
 
       {/* B2B Proposal Studio Spotlight */}
-      <section className="border-y border-[var(--border)] bg-[var(--surface)]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="space-y-5 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--energy)]/30 bg-[var(--energy-soft)] px-3 py-1 text-xs font-bold text-[var(--energy)]">
-              <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
+      <section className="relative border-y border-[var(--border)] bg-[var(--surface)] overflow-hidden py-20">
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-[var(--primary)]/5 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="space-y-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--energy)]/30 bg-[var(--energy-soft)] px-3.5 py-1 text-xs font-bold text-[var(--energy)] shadow-sm">
+              <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
               <span>{t.proposals.studioBadge}</span>
             </div>
-            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl lg:text-5xl">
               {locale === "bn"
                 ? "এক্সেল নয় — ২ মিনিটে প্রফেশনাল সোলার কোটেশন তৈরি করুন"
                 : "Turn rooftop leads into bilingual PDF proposals in 2 minutes"}
             </h2>
-            <p className="text-base text-[var(--ink-muted)]">
+            <p className="text-base sm:text-lg text-[var(--ink-muted)] leading-relaxed">
               {t.proposals.subtitle}
             </p>
-            <ul className="space-y-2.5 text-sm text-[var(--ink)]">
+            <ul className="space-y-3.5 text-sm sm:text-base text-[var(--ink)]">
               {(locale === "bn"
                 ? [
                     "বাংলা ও ইংরেজি প্রিন্ট-রেডি PDF (লাইট থিম লকড)",
@@ -236,53 +275,57 @@ export default function HomePage() {
                     "1-tap WhatsApp summary formatted for Bangladeshi clients"
                   ]
               ).map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--energy)]" aria-hidden="true" />
-                  <span>{item}</span>
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--energy)]/20 text-[var(--energy)]">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span className="font-medium">{item}</span>
                 </li>
               ))}
             </ul>
-            <Link
-              href="/proposals/new"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[var(--primary-hover)]"
-            >
-              <span>{locale === "bn" ? "প্রপোজাল স্টুডিও চালু করুন" : "Launch Proposal Studio"}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="pt-2">
+              <Link
+                href="/proposals/new"
+                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-[var(--primary)] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[var(--primary)]/25 transition-all hover:bg-[var(--primary-hover)] hover:-translate-y-0.5"
+              >
+                <span>{locale === "bn" ? "প্রপোজাল স্টুডিও চালু করুন" : "Launch Proposal Studio"}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="card-surface overflow-hidden p-6">
-              <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
+            <div className="card-surface overflow-hidden p-6 sm:p-8 shadow-xl transition-all hover:border-[var(--primary)]/40">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-5">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
                     Sample Solar EPC Quote
                   </div>
-                  <div className="mt-0.5 font-[family-name:var(--font-display)] text-lg font-extrabold text-[var(--ink)]">
+                  <div className="mt-1 font-[family-name:var(--font-display)] text-xl font-extrabold text-[var(--ink)]">
                     5.0 kWp On-Grid Net-Metering System
                   </div>
                 </div>
-                <span className="rounded-lg bg-[#FFD43B] px-2.5 py-1 font-mono text-xs font-bold text-[#08162E]">
+                <span className="rounded-xl bg-[#FFD43B] px-3 py-1 font-mono text-xs font-extrabold text-[#08162E] shadow-sm">
                   EN + BN PDF
                 </span>
               </div>
-              <div className="mt-5 grid grid-cols-3 gap-3">
-                <div className="rounded-xl bg-[var(--surface-subtle)] p-3">
-                  <div className="text-xs text-[var(--ink-muted)]">Est. Monthly Yield</div>
-                  <div className="mt-1 font-mono text-lg font-bold text-[var(--ink)] tabular-nums">585 kWh</div>
+              <div className="mt-6 grid grid-cols-3 gap-4">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                  <div className="text-xs font-medium text-[var(--ink-muted)]">Est. Monthly Yield</div>
+                  <div className="mt-1.5 font-mono text-xl font-extrabold text-[var(--ink)] tabular-nums">585 kWh</div>
                 </div>
-                <div className="rounded-xl bg-[var(--surface-subtle)] p-3">
-                  <div className="text-xs text-[var(--ink-muted)]">Annual Savings</div>
-                  <div className="mt-1 font-mono text-lg font-bold text-[var(--energy)] tabular-nums">৳88,400</div>
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                  <div className="text-xs font-medium text-[var(--ink-muted)]">Annual Savings</div>
+                  <div className="mt-1.5 font-mono text-xl font-extrabold text-[var(--energy)] tabular-nums">৳88,400</div>
                 </div>
-                <div className="rounded-xl bg-[var(--surface-subtle)] p-3">
-                  <div className="text-xs text-[var(--ink-muted)]">Payback Band</div>
-                  <div className="mt-1 font-mono text-lg font-bold text-[var(--ink)] tabular-nums">3.4–4.2 yr</div>
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                  <div className="text-xs font-medium text-[var(--ink-muted)]">Payback Band</div>
+                  <div className="mt-1.5 font-mono text-xl font-extrabold text-[var(--ink)] tabular-nums">3.4–4.2 yr</div>
                 </div>
               </div>
-              <div className="mt-5 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2.5 text-xs text-[var(--ink-muted)]">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--energy)]" aria-hidden="true" />
-                <span>
+              <div className="mt-6 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 text-xs text-[var(--ink-muted)]">
+                <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--energy)]" aria-hidden="true" />
+                <span className="leading-relaxed">
                   Verified scenario projection based on 100% sanctioned-load net-metering cap and versioned BERC LT-A tariffs.
                 </span>
               </div>
@@ -292,58 +335,59 @@ export default function HomePage() {
       </section>
 
       {/* Transparent Pricing */}
-      <section id="pricing" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-[var(--primary)]">
-            {t.nav.pricing}
-          </p>
-          <h2 className="mt-1.5 font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl">
+      <section id="pricing" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mb-12 max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[var(--primary)] mb-3">
+            <TrendingUp className="h-3.5 w-3.5" />
+            <span>{t.nav.pricing}</span>
+          </div>
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl lg:text-5xl">
             {t.pricing.title}
           </h2>
-          <p className="mt-2 text-base text-[var(--ink-muted)]">{t.pricing.subtitle}</p>
+          <p className="mt-3 text-base sm:text-lg text-[var(--ink-muted)]">{t.pricing.subtitle}</p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`card-surface flex flex-col justify-between p-6 ${
-                plan.featured ? "ring-2 ring-[var(--primary)]" : ""
+              className={`card-surface flex flex-col justify-between p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 ${
+                plan.featured ? "ring-2 ring-[var(--primary)] shadow-xl bg-[var(--surface)]" : ""
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--ink)]">
+                  <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--ink)]">
                     {plan.name}
                   </h3>
                   {plan.featured && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD43B] px-2.5 py-0.5 text-[11px] font-bold text-[#08162E]">
-                      <Zap className="h-3 w-3" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FFD43B] px-3 py-1 text-xs font-extrabold text-[#08162E] shadow-sm">
+                      <Zap className="h-3.5 w-3.5" aria-hidden="true" />
                       Popular
                     </span>
                   )}
                 </div>
-                <div className="mt-4 flex items-baseline gap-1.5">
-                  <span className="font-mono text-3xl font-extrabold text-[var(--ink)] tabular-nums">
+                <div className="mt-5 flex items-baseline gap-1.5">
+                  <span className="font-mono text-3xl sm:text-4xl font-extrabold text-[var(--ink)] tabular-nums">
                     {plan.price}
                   </span>
-                  <span className="text-xs text-[var(--ink-muted)]">{plan.sub}</span>
+                  <span className="text-xs font-medium text-[var(--ink-muted)]">{plan.sub}</span>
                 </div>
-                <ul className="mt-5 space-y-2.5 text-sm text-[var(--ink-muted)]">
+                <ul className="mt-6 space-y-3 text-sm text-[var(--ink-muted)]">
                   {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2">
+                    <li key={f} className="flex items-start gap-2.5">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--energy)]" aria-hidden="true" />
-                      <span>{f}</span>
+                      <span className="leading-relaxed">{f}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <Link
                 href={plan.href}
-                className={`mt-6 inline-flex min-h-[42px] items-center justify-center rounded-xl px-4 text-sm font-bold transition-colors ${
+                className={`mt-8 inline-flex min-h-[46px] items-center justify-center rounded-xl px-4 text-sm font-bold transition-all ${
                   plan.featured
-                    ? "bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)]"
-                    : "border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)] hover:border-[var(--primary)]"
+                    ? "bg-[var(--primary)] text-white shadow-md shadow-[var(--primary)]/20 hover:bg-[var(--primary-hover)]"
+                    : "border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
                 }`}
               >
                 {plan.cta}

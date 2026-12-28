@@ -49,7 +49,7 @@ const DEFAULT_ITEMS: LineItem[] = [
 
 export default function ProposalStudioPage() {
   const { t, locale } = useApp();
-  const [orgName, setOrgName] = useState("Surya Bangla Energy EPC");
+  const [orgName, setOrgName] = useState("বিদ্যুৎ প্রবাহ সোলার ইঞ্জিনিয়ারিং (Biddut Probaho Solar)");
   const [orgPhone, setOrgPhone] = useState("+880 1700-000000");
   const [customerName, setCustomerName] = useState("Tanvir Ahmed");
   const [districtCode, setDistrictCode] = useState("dhaka");
