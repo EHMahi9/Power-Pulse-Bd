@@ -63,14 +63,7 @@ export default function RegisterPage() {
           <button
             type="button"
             onClick={() => {
-              const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-              if (!clientId) {
-                router.push("/dashboard");
-                router.refresh();
-                return;
-              }
-              const redirectUri = window.location.origin + "/api/v1/auth/google/callback";
-              window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=email%20profile`;
+              window.location.href = "/api/v1/auth/google";
             }}
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-bold text-[var(--ink)] shadow-sm transition-all hover:bg-[var(--surface-subtle)] hover:border-[var(--primary)] cursor-pointer"
           >
