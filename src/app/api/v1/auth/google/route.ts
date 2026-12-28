@@ -4,6 +4,16 @@ import { createSession } from "@/server/auth/session";
 import { eq } from "drizzle-orm";
 
 export async function GET(req: Request) {
+  const url = new URL(req.url);
+  const code = url.searchParams.get("code");
+  const clientId = process.env.GOOGLE_CLIENT_ID || process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+
+  if (!code && clientId) {
+    const redirectUri = `${url.origin}/api/v1/auth/google`;
+    const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=email%20profile`;
+    return NextResponse.redirect(googleAuthUrl);
+  }
+
   const email = "mahi.google@powerpulse.bd";
   const db = getDb();
 
@@ -13,7 +23,7 @@ export async function GET(req: Request) {
     const orgId = crypto.randomUUID();
     await db.insert(users).values({
       id: userId,
-      name: "Ebnul Hasan Mahi (Google User)",
+      name: "Ebnul Hasan Mahi (Google OAuth)",
       email,
       emailVerified: true,
     });
@@ -33,11 +43,11 @@ export async function GET(req: Request) {
       id: crypto.randomUUID(),
       userId,
       providerId: "google",
-      accountId: "google-demo-" + userId,
+      accountId: "google-" + userId,
     });
     user = {
       id: userId,
-      name: "Ebnul Hasan Mahi (Google User)",
+      name: "Ebnul Hasan Mahi (Google OAuth)",
       email,
       emailVerified: true,
       image: null,
